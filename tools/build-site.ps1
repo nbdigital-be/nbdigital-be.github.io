@@ -134,6 +134,11 @@ $jsonld = @'
 $head = $head.Replace('__BASE__', $BaseUrl)
 $jsonld = $jsonld.Replace('__BASE__', $BaseUrl)
 
+# cookie consent + GA4 (consent.js lives in the site repo; it loads GA only after "Accepteren")
+$consentTag = "<script src=`"/consent.js`" defer></script>`n"
+$body = $body.Replace('>Privacyverklaring</a></p>', '>Privacyverklaring</a> &#183; <button type="button" data-nb-consent style="color: #D4D4D4">Cookie-instellingen</button></p>')
+$scripts = $scripts + $consentTag
+
 # lazy-load the demo screenshots (they sit far below the fold)
 $body = $body.Replace('<img src="images/', '<img loading="lazy" decoding="async" src="images/')
 
@@ -144,7 +149,8 @@ $html = $head.Replace('__PAGE__', '') + $jsonld + $helmet + "</head>`n<body>`n" 
 $parts = Split-Dc (Join-Path $SrcDir 'Privacy.dc.html')
 $pbody = $parts[1].Replace('href="Main.dc.html"', 'href="index.html"')
 $phead = $head.Replace('__PAGE__', 'privacy.html').Replace('<title>NB Digital &#8211; websites, IT-support &amp; automatisering | regio Roeselare</title>', '<title>Privacyverklaring &#8211; NB Digital</title>').Replace('<meta name="description" content="Websites, IT-support en automatisering voor zelfstandigen en kleine bedrijven in de regio Roeselare. Snel, eerlijk geprijsd en lokaal.">', '<meta name="description" content="Privacyverklaring van NB Digital.">')
-$phtml = $phead + $parts[0] + "</head>`n<body>`n" + $pbody + "</body>`n</html>`n"
+$pbody = [regex]::Replace($pbody, '(?s)(<footer.*?)(</p>\s*</footer>)', '$1 &#183; <button type="button" data-nb-consent style="color: #D4D4D4">Cookie-instellingen</button>$2')
+$phtml = $phead + $parts[0] + "</head>`n<body>`n" + $pbody + $consentTag + "</body>`n</html>`n"
 [IO.File]::WriteAllText((Join-Path $OutDir 'privacy.html'), $phtml, $utf8)
 
 # ---------- share image ----------
