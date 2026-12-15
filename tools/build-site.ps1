@@ -26,10 +26,15 @@ foreach ($n in 'barber-desktop','barber-mobile','bakery-desktop','bakery-mobile'
 }
 
 # ---------- favicon ----------
-$fav = @'
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#111"/><text x="8" y="40" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="30" fill="#fff">nb</text><rect x="45" y="33" width="7" height="7" fill="#2F5BFF"/><rect x="10" y="48" width="16" height="4" fill="#2F5BFF"/></svg>
+# The icon files (favicon.ico, favicon-32/48.png, apple-touch-icon.png, icon-192/512.png,
+# site.webmanifest) live in the site repo; they were rendered from tools/icon.html.
+$iconLinks = @'
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#111111">
 '@
-[IO.File]::WriteAllText((Join-Path $OutDir 'favicon.svg'), $fav, $utf8)
 
 # ---------- index.html ----------
 $parts = Split-Dc (Join-Path $SrcDir 'Main.dc.html')
@@ -89,8 +94,7 @@ $head = @'
 <title>NB Digital &#8211; websites, IT-support &amp; automatisering | regio Roeselare</title>
 <meta name="description" content="Websites, IT-support en automatisering voor zelfstandigen en kleine bedrijven in de regio Roeselare. Snel, eerlijk geprijsd en lokaal.">
 <link rel="canonical" href="__BASE____PAGE__">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta property="og:type" content="website">
+__ICONS__<meta property="og:type" content="website">
 <meta property="og:locale" content="nl_BE">
 <meta property="og:site_name" content="NB Digital">
 <meta property="og:url" content="__BASE____PAGE__">
@@ -109,7 +113,7 @@ $jsonld = @'
   "@type": "ProfessionalService",
   "name": "NB Digital",
   "url": "__BASE__",
-  "logo": "__BASE__favicon.svg",
+  "logo": "__BASE__icon-512.png",
   "image": "__BASE__og-image.png",
   "description": "Websites, IT-support en automatisering voor zelfstandigen en kleine bedrijven in de regio Roeselare.",
   "email": "info@nb-digital.be",
@@ -131,7 +135,7 @@ $jsonld = @'
 }
 </script>
 '@
-$head = $head.Replace('__BASE__', $BaseUrl)
+$head = $head.Replace('__BASE__', $BaseUrl).Replace('__ICONS__', $iconLinks)
 $jsonld = $jsonld.Replace('__BASE__', $BaseUrl)
 
 # cookie consent + GA4 (consent.js lives in the site repo; it loads GA only after "Accepteren")
@@ -177,7 +181,9 @@ $p404 = @'
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pagina niet gevonden &#8211; NB Digital</title>
 <meta name="robots" content="noindex">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <style>
 body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#F7F7F5;font-family:Inter,system-ui,sans-serif;color:#222;padding:24px;box-sizing:border-box}
