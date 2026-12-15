@@ -12,4 +12,4 @@ SSH=(ssh -i "$KEY" -o IdentitiesOnly=yes -o ConnectTimeout=20 -o BatchMode=yes -
 git ls-files -z | grep -zv '^tools/' | xargs -0 tar -czf - \
   | "${SSH[@]}" "cd $WWW && tar -xzf - && echo 'Geupload:' && find . -type f | wc -l"
 
-curl -s -o /dev/null -w "https://nb-digital.be/ -> %{http_code}\n" https://nb-digital.be/
+echo "https://nb-digital.be/ -> $(curl -s -o /dev/null -w '%{http_code}' https://nb-digital.be/)"
