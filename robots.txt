@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://nbdigital-be.github.io/sitemap.xml
+Sitemap: https://nb-digital.be/sitemap.xml
