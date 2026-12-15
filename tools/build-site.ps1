@@ -146,7 +146,9 @@ $scripts = $scripts + $consentTag
 # lazy-load the demo screenshots (they sit far below the fold)
 $body = $body.Replace('<img src="images/', '<img loading="lazy" decoding="async" src="images/')
 
-$html = $head.Replace('__PAGE__', '') + $jsonld + $helmet + "</head>`n<body>`n" + $body + $scripts + "</body>`n</html>`n"
+# Google Search Console ownership (HTML-tag method) - keep this, or verification lapses
+$gsc = "<meta name=`"google-site-verification`" content=`"6InuY9xT-zOS07Ugwtng8AJ7srb6225tJAlvofPIolA`">`n"
+$html = $head.Replace('__PAGE__', '') + $gsc + $jsonld + $helmet + "</head>`n<body>`n" + $body + $scripts + "</body>`n</html>`n"
 [IO.File]::WriteAllText((Join-Path $OutDir 'index.html'), $html, $utf8)
 
 # ---------- privacy.html ----------
